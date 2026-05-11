@@ -1,0 +1,516 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,
+body{
+  width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+  font-family:'Poppins',sans-serif;
+
+  background:#050816;
+
+  color:white;
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:20px;
+
+  position:relative;
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particles{
+  position:fixed;
+  inset:0;
+
+  background:
+    radial-gradient(circle at 20% 30%, #00ffff55 2px, transparent 2px),
+    radial-gradient(circle at 80% 20%, #ff00ff55 2px, transparent 2px),
+    radial-gradient(circle at 50% 80%, #6a5cff55 3px, transparent 3px);
+
+  background-size:200px 200px;
+
+  animation:bgMove 20s linear infinite;
+}
+
+@keyframes bgMove{
+
+  from{
+    transform:translateY(0);
+  }
+
+  to{
+    transform:translateY(-200px);
+  }
+
+}
+
+/* =========================
+   MAIN APP
+========================= */
+
+.app-container{
+
+  width:100%;
+  max-width:1400px;
+
+  display:grid;
+  grid-template-columns:320px 1fr;
+
+  gap:30px;
+
+  position:relative;
+  z-index:10;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+
+  background:rgba(255,255,255,0.05);
+
+  border:1px solid rgba(255,255,255,0.1);
+
+  backdrop-filter:blur(15px);
+
+  border-radius:30px;
+
+  padding:40px 30px;
+
+  box-shadow:
+    0 0 20px #00ffff44,
+    0 0 40px #ff00ff22;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+
+  font-family:'Orbitron',sans-serif;
+
+  font-size:4rem;
+
+  line-height:1.1;
+
+  text-align:center;
+
+  margin-bottom:20px;
+
+  color:white;
+
+  text-shadow:
+    0 0 10px #00ffff,
+    0 0 20px #00ffff,
+    0 0 30px #ff00ff;
+}
+
+.tagline{
+
+  text-align:center;
+
+  color:#00ffff;
+
+  margin-bottom:35px;
+}
+
+/* =========================
+   SETTINGS
+========================= */
+
+.settings{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.input-group{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+label{
+  color:#00ffff;
+  font-size:0.95rem;
+}
+
+select{
+
+  width:100%;
+
+  padding:14px;
+
+  border:none;
+  outline:none;
+
+  border-radius:14px;
+
+  background:#0f172a;
+
+  color:white;
+
+  font-size:1rem;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button{
+
+  border:none;
+  outline:none;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.start-btn,
+.next-btn{
+
+  margin-top:30px;
+
+  width:100%;
+
+  padding:16px;
+
+  border-radius:18px;
+
+  font-size:1rem;
+  font-weight:600;
+
+  color:white;
+
+  background:
+    linear-gradient(45deg,#00c6ff,#ff00ff);
+
+  box-shadow:
+    0 0 20px #00ffff88;
+}
+
+.start-btn:hover,
+.next-btn:hover{
+
+  transform:translateY(-3px);
+
+  box-shadow:
+    0 0 30px #ff00ff;
+}
+
+/* =========================
+   HIGH SCORE
+========================= */
+
+.high-score{
+
+  margin-top:25px;
+
+  text-align:center;
+
+  font-size:1.2rem;
+
+  color:#00ffff;
+}
+
+/* =========================
+   QUIZ SECTION
+========================= */
+
+.quiz-section{
+
+  background:rgba(255,255,255,0.04);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(15px);
+
+  border-radius:30px;
+
+  padding:35px;
+
+  box-shadow:
+    0 0 20px #00ffff22;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.top-bar{
+
+  display:grid;
+
+  grid-template-columns:
+    120px
+    1fr
+    120px;
+
+  gap:20px;
+
+  align-items:center;
+}
+
+.top-box{
+
+  background:rgba(255,255,255,0.05);
+
+  padding:18px;
+
+  border-radius:18px;
+
+  text-align:center;
+
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-wrapper{
+  width:100%;
+}
+
+.progress-bar{
+
+  width:100%;
+  height:10px;
+
+  background:#1e293b;
+
+  border-radius:20px;
+
+  overflow:hidden;
+}
+
+.progress-fill{
+
+  width:20%;
+
+  height:100%;
+
+  background:
+    linear-gradient(90deg,#00ffff,#ff00ff);
+
+  border-radius:20px;
+}
+
+/* =========================
+   TIMER
+========================= */
+
+.timer-wrapper{
+
+  display:flex;
+  justify-content:center;
+
+  margin:30px 0;
+}
+
+.timer-circle{
+
+  width:120px;
+  height:120px;
+
+  border-radius:50%;
+
+  border:5px solid #00ffff;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:2rem;
+  font-weight:bold;
+
+  box-shadow:
+    0 0 20px #00ffff;
+}
+
+/* =========================
+   QUIZ CARD
+========================= */
+
+.quiz-card{
+
+  background:rgba(255,255,255,0.04);
+
+  border-radius:25px;
+
+  padding:35px;
+
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+#question{
+
+  font-size:2rem;
+
+  line-height:1.5;
+
+  margin-bottom:30px;
+}
+
+/* =========================
+   OPTIONS
+========================= */
+
+.options{
+  display:grid;
+  gap:18px;
+}
+
+.option-btn{
+
+  width:100%;
+
+  padding:18px;
+
+  border-radius:18px;
+
+  background:#0f172a;
+
+  border:2px solid transparent;
+
+  color:white;
+
+  text-align:left;
+
+  font-size:1rem;
+
+  transition:0.3s;
+}
+
+.option-btn:hover{
+
+  border-color:#00ffff;
+
+  transform:translateX(5px);
+}
+
+/* =========================
+   CORRECT WRONG
+========================= */
+
+.correct{
+  background:#00ff88 !important;
+  color:black !important;
+}
+
+.wrong{
+  background:#ff2e63 !important;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1100px){
+
+  .app-container{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    width:100%;
+  }
+
+}
+
+@media(max-width:768px){
+
+  body{
+    padding:12px;
+  }
+
+  .sidebar,
+  .quiz-section{
+    padding:22px;
+  }
+
+  .logo{
+    font-size:2.8rem;
+  }
+
+  .top-bar{
+
+    grid-template-columns:1fr;
+
+    gap:15px;
+  }
+
+  .timer-circle{
+
+    width:90px;
+    height:90px;
+
+    font-size:1.5rem;
+  }
+
+  #question{
+    font-size:1.3rem;
+  }
+
+  .quiz-card{
+    padding:22px;
+  }
+
+  .option-btn{
+    padding:16px;
+    font-size:0.95rem;
+  }
+
+}
+
+@media(max-width:480px){
+
+  .logo{
+    font-size:2.2rem;
+  }
+
+  #question{
+    font-size:1.1rem;
+  }
+
+  .sidebar,
+  .quiz-section{
+    padding:18px;
+  }
+
+  .start-btn,
+  .next-btn{
+    padding:14px;
+  }
+
+}
