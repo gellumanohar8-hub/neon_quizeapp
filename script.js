@@ -1,14 +1,10 @@
-// script.js
-
-// ============================
-// QUIZ QUESTIONS
-// ============================
+// ===============================
+// QUESTIONS
+// ===============================
 
 const questions = [
 
   {
-    category: "technology",
-    difficulty: "easy",
     question: "What does CPU stand for?",
     options: [
       "Central Processing Unit",
@@ -20,20 +16,21 @@ const questions = [
   },
 
   {
-    category: "programming",
-    difficulty: "easy",
-    question: "Which language is used for web styling?",
-    options: ["HTML", "Python", "CSS", "Java"],
+    question: "Which language is used for styling web pages?",
+    options: [
+      "HTML",
+      "CSS",
+      "Python",
+      "Java"
+    ],
     answer: "CSS"
   },
 
   {
-    category: "ai",
-    difficulty: "medium",
     question: "What does AI stand for?",
     options: [
       "Artificial Intelligence",
-      "Automated Internet",
+      "Automatic Internet",
       "Advanced Interface",
       "Artificial Internet"
     ],
@@ -41,49 +38,40 @@ const questions = [
   },
 
   {
-    category: "gk",
-    difficulty: "easy",
-    question: "Which planet is known as the Red Planet?",
-    options: ["Earth", "Mars", "Venus", "Jupiter"],
-    answer: "Mars"
-  },
-
-  {
-    category: "programming",
-    difficulty: "medium",
-    question: "Which symbol is used for comments in JavaScript?",
-    options: ["//", "#", "<!-- -->", "**"],
-    answer: "//"
-  },
-
-  {
-    category: "technology",
-    difficulty: "medium",
     question: "Which company created Android?",
-    options: ["Apple", "Google", "Microsoft", "Samsung"],
+    options: [
+      "Apple",
+      "Google",
+      "Samsung",
+      "Microsoft"
+    ],
     answer: "Google"
   },
 
   {
-    category: "ai",
-    difficulty: "hard",
-    question: "Which AI model is developed by OpenAI?",
-    options: ["Gemini", "ChatGPT", "Claude", "DeepSeek"],
-    answer: "ChatGPT"
+    question: "Which symbol is used for comments in JavaScript?",
+    options: [
+      "//",
+      "#",
+      "<!-- -->",
+      "**"
+    ],
+    answer: "//"
   },
 
   {
-    category: "gk",
-    difficulty: "easy",
-    question: "Which is the largest ocean?",
-    options: ["Indian", "Pacific", "Atlantic", "Arctic"],
-    answer: "Pacific"
+    question: "Which planet is known as the Red Planet?",
+    options: [
+      "Mars",
+      "Earth",
+      "Venus",
+      "Jupiter"
+    ],
+    answer: "Mars"
   },
 
   {
-    category: "programming",
-    difficulty: "hard",
-    question: "Which method converts JSON to JavaScript object?",
+    question: "Which method converts JSON into object?",
     options: [
       "JSON.parse()",
       "JSON.stringify()",
@@ -94,159 +82,101 @@ const questions = [
   },
 
   {
-    category: "technology",
-    difficulty: "medium",
+    question: "Which ocean is largest?",
+    options: [
+      "Pacific",
+      "Indian",
+      "Atlantic",
+      "Arctic"
+    ],
+    answer: "Pacific"
+  },
+
+  {
+    question: "Which company made ChatGPT?",
+    options: [
+      "OpenAI",
+      "Google",
+      "Meta",
+      "Microsoft"
+    ],
+    answer: "OpenAI"
+  },
+
+  {
     question: "What does RAM stand for?",
     options: [
-      "Read Access Memory",
       "Random Access Memory",
-      "Run Access Memory",
-      "Rapid Action Memory"
+      "Read Access Memory",
+      "Rapid Action Memory",
+      "Run Access Memory"
     ],
     answer: "Random Access Memory"
   }
 
 ];
 
-// ============================
+// ===============================
 // ELEMENTS
-// ============================
+// ===============================
 
-const startScreen = document.querySelector(".start-screen");
-const quizScreen = document.querySelector(".quiz-screen");
-const resultScreen = document.querySelector(".result-screen");
+const questionText =
+  document.getElementById("question");
 
-const startBtn = document.querySelector(".start-btn");
-const nextBtn = document.querySelector(".next-btn");
-const restartBtn = document.querySelector(".restart-btn");
+const optionsContainer =
+  document.getElementById("options");
 
-const questionText = document.getElementById("question");
-const optionsContainer = document.getElementById("options");
-
-const scoreElement = document.getElementById("score");
-const finalScore = document.getElementById("finalScore");
+const scoreElement =
+  document.getElementById("score");
 
 const currentQuestionElement =
   document.getElementById("currentQuestion");
 
-const progressBar = document.querySelector(".progress-bar");
+const timerElement =
+  document.getElementById("timer");
 
-const timerElement = document.getElementById("timer");
+const progressFill =
+  document.querySelector(".progress-fill");
 
-const highScoreElement =
-  document.getElementById("highScore");
+const nextBtn =
+  document.querySelector(".next-btn");
 
-const categorySelect =
-  document.getElementById("category");
+// ===============================
+// CREATE PREVIOUS BUTTON
+// ===============================
 
-const difficultySelect =
-  document.getElementById("difficulty");
+const prevBtn =
+  document.createElement("button");
 
-// ============================
+prevBtn.innerText = "Previous Question";
+
+prevBtn.classList.add("next-btn");
+
+document
+  .querySelector(".quiz-card")
+  .appendChild(prevBtn);
+
+// ===============================
 // VARIABLES
-// ============================
+// ===============================
 
 let currentQuestion = 0;
+
 let score = 0;
+
 let timer;
+
 let timeLeft = 15;
-let filteredQuestions = [];
 
-// ============================
-// HIGH SCORE
-// ============================
+let userAnswers = new Array(
+  questions.length
+).fill(null);
 
-let highScore =
-  localStorage.getItem("highScore") || 0;
-
-highScoreElement.innerText = highScore;
-
-// ============================
-// START QUIZ
-// ============================
-
-startBtn.addEventListener("click", () => {
-
-  const category = categorySelect.value;
-  const difficulty = difficultySelect.value;
-
-  filteredQuestions = questions.filter(q => {
-
-    const categoryMatch =
-      category === "all" ||
-      q.category === category;
-
-    const difficultyMatch =
-      q.difficulty === difficulty;
-
-    return categoryMatch && difficultyMatch;
-
-  });
-
-  if(filteredQuestions.length === 0){
-    alert("No questions found!");
-    return;
-  }
-
-  currentQuestion = 0;
-  score = 0;
-
-  startScreen.classList.remove("active");
-  quizScreen.classList.add("active");
-
-  loadQuestion();
-
-});
-
-// ============================
+// ===============================
 // LOAD QUESTION
-// ============================
+// ===============================
 
 function loadQuestion(){
-
-  resetState();
-
-  let q = filteredQuestions[currentQuestion];
-
-  questionText.innerText = q.question;
-
-  currentQuestionElement.innerText =
-    currentQuestion + 1;
-
-  progressBar.style.width =
-    ((currentQuestion) /
-    filteredQuestions.length) * 100 + "%";
-
-  q.options.forEach(option => {
-
-    const button =
-      document.createElement("button");
-
-    button.innerText = option;
-
-    button.classList.add("option-btn");
-
-    button.addEventListener("click", () =>
-      selectAnswer(button, q.answer)
-    );
-
-    optionsContainer.appendChild(button);
-
-  });
-
-  startTimer();
-
-}
-
-// ============================
-// RESET
-// ============================
-
-function resetState(){
-
-  nextBtn.style.display = "none";
-
-  optionsContainer.innerHTML = "";
 
   clearInterval(timer);
 
@@ -254,11 +184,174 @@ function resetState(){
 
   timerElement.innerText = timeLeft;
 
+  startTimer();
+
+  const q = questions[currentQuestion];
+
+  questionText.innerText =
+    q.question;
+
+  currentQuestionElement.innerText =
+    currentQuestion + 1;
+
+  optionsContainer.innerHTML = "";
+
+  // Progress
+  progressFill.style.width =
+    ((currentQuestion + 1) /
+    questions.length) * 100 + "%";
+
+  q.options.forEach(option => {
+
+    const button =
+      document.createElement("button");
+
+    button.classList.add("option-btn");
+
+    button.innerText = option;
+
+    // Restore selected answer
+    if(userAnswers[currentQuestion] === option){
+
+      button.classList.add("selected");
+
+      if(option === q.answer){
+        button.classList.add("correct");
+      }else{
+        button.classList.add("wrong");
+      }
+
+    }
+
+    button.addEventListener(
+      "click",
+      () => selectAnswer(button, option)
+    );
+
+    optionsContainer.appendChild(button);
+
+  });
+
+  // Hide Previous on first question
+  if(currentQuestion === 0){
+    prevBtn.style.display = "none";
+  }else{
+    prevBtn.style.display = "block";
+  }
+
+  // Change button text
+  if(currentQuestion === questions.length - 1){
+    nextBtn.innerText = "Finish Quiz";
+  }else{
+    nextBtn.innerText = "Next Question";
+  }
+
 }
 
-// ============================
+// ===============================
+// SELECT ANSWER
+// ===============================
+
+function selectAnswer(button, option){
+
+  const q = questions[currentQuestion];
+
+  // Remove previous styles
+  document
+    .querySelectorAll(".option-btn")
+    .forEach(btn => {
+
+      btn.classList.remove(
+        "correct",
+        "wrong",
+        "selected"
+      );
+
+    });
+
+  userAnswers[currentQuestion] = option;
+
+  button.classList.add("selected");
+
+  if(option === q.answer){
+
+    button.classList.add("correct");
+
+  }else{
+
+    button.classList.add("wrong");
+
+  }
+
+  calculateScore();
+
+}
+
+// ===============================
+// CALCULATE SCORE
+// ===============================
+
+function calculateScore(){
+
+  score = 0;
+
+  questions.forEach((q, index) => {
+
+    if(userAnswers[index] === q.answer){
+      score++;
+    }
+
+  });
+
+  scoreElement.innerText = score;
+
+}
+
+// ===============================
+// NEXT BUTTON
+// ===============================
+
+nextBtn.addEventListener(
+  "click",
+  () => {
+
+    if(currentQuestion < questions.length - 1){
+
+      currentQuestion++;
+
+      loadQuestion();
+
+    }else{
+
+      showResult();
+
+    }
+
+  }
+);
+
+// ===============================
+// PREVIOUS BUTTON
+// ===============================
+
+prevBtn.addEventListener(
+  "click",
+  () => {
+
+    if(currentQuestion > 0){
+
+      currentQuestion--;
+
+      loadQuestion();
+
+    }
+
+  }
+);
+
+// ===============================
 // TIMER
-// ============================
+// ===============================
 
 function startTimer(){
 
@@ -272,232 +365,83 @@ function startTimer(){
 
       clearInterval(timer);
 
-      disableOptions();
-
-      nextBtn.style.display = "block";
-
     }
 
   },1000);
 
 }
 
-// ============================
-// SELECT ANSWER
-// ============================
-
-function selectAnswer(button, correctAnswer){
-
-  clearInterval(timer);
-
-  const buttons =
-    document.querySelectorAll(".option-btn");
-
-  buttons.forEach(btn => {
-
-    if(btn.innerText === correctAnswer){
-      btn.classList.add("correct");
-    }
-
-    if(btn !== button){
-      btn.disabled = true;
-    }
-
-  });
-
-  if(button.innerText === correctAnswer){
-
-    button.classList.add("correct");
-
-    score++;
-
-    playCorrectSound();
-
-  }else{
-
-    button.classList.add("wrong");
-
-    playWrongSound();
-
-  }
-
-  scoreElement.innerText = score;
-
-  nextBtn.style.display = "block";
-
-}
-
-// ============================
-// DISABLE OPTIONS
-// ============================
-
-function disableOptions(){
-
-  const q = filteredQuestions[currentQuestion];
-
-  const buttons =
-    document.querySelectorAll(".option-btn");
-
-  buttons.forEach(btn => {
-
-    btn.disabled = true;
-
-    if(btn.innerText === q.answer){
-      btn.classList.add("correct");
-    }
-
-  });
-
-}
-
-// ============================
-// NEXT QUESTION
-// ============================
-
-nextBtn.addEventListener("click", () => {
-
-  currentQuestion++;
-
-  if(currentQuestion < filteredQuestions.length){
-
-    loadQuestion();
-
-  }else{
-
-    showResult();
-
-  }
-
-});
-
-// ============================
-// RESULT
-// ============================
+// ===============================
+// RESULT SCREEN
+// ===============================
 
 function showResult(){
 
-  quizScreen.classList.remove("active");
+  clearInterval(timer);
 
-  resultScreen.classList.add("active");
+  document.querySelector(
+    ".quiz-screen"
+  ).innerHTML = `
 
-  finalScore.innerText = score;
+    <div class="quiz-card">
 
-  // Save high score
+      <h1 class="result-title">
+        🎉 QUIZ COMPLETE
+      </h1>
+
+      <div class="final-score">
+        Your Score:
+        ${score}/${questions.length}
+      </div>
+
+      <button class="next-btn restart-btn">
+        Restart Quiz
+      </button>
+
+    </div>
+
+  `;
+
+  // High Score
+  let highScore =
+    localStorage.getItem(
+      "highScore"
+    ) || 0;
+
   if(score > highScore){
 
-    localStorage.setItem("highScore", score);
-
-    highScoreElement.innerText = score;
-
-    launchConfetti();
-
-  }
-
-}
-
-// ============================
-// RESTART
-// ============================
-
-restartBtn.addEventListener("click", () => {
-
-  resultScreen.classList.remove("active");
-
-  startScreen.classList.add("active");
-
-});
-
-// ============================
-// SOUND EFFECTS
-// ============================
-
-function playCorrectSound(){
-
-  const audio = new Audio(
-    "https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"
-  );
-
-  audio.play();
-
-}
-
-function playWrongSound(){
-
-  const audio = new Audio(
-    "https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"
-  );
-
-  audio.play();
-
-}
-
-// ============================
-// SIMPLE CONFETTI
-// ============================
-
-function launchConfetti(){
-
-  const canvas =
-    document.getElementById("confetti");
-
-  const ctx = canvas.getContext("2d");
-
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  let particles = [];
-
-  for(let i = 0; i < 150; i++){
-
-    particles.push({
-
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      radius: Math.random() * 5 + 2,
-      speedY: Math.random() * 3 + 1
-
-    });
-
-  }
-
-  function animate(){
-
-    ctx.clearRect(
-      0,
-      0,
-      canvas.width,
-      canvas.height
+    localStorage.setItem(
+      "highScore",
+      score
     );
 
-    particles.forEach(p => {
-
-      ctx.beginPath();
-
-      ctx.arc(
-        p.x,
-        p.y,
-        p.radius,
-        0,
-        Math.PI * 2
-      );
-
-      ctx.fillStyle =
-        `hsl(${Math.random()*360},100%,50%)`;
-
-      ctx.fill();
-
-      p.y += p.speedY;
-
-      if(p.y > canvas.height){
-        p.y = -10;
-      }
-
-    });
-
-    requestAnimationFrame(animate);
-
   }
 
-  animate();
+  // Restart
+  document
+    .querySelector(".restart-btn")
+    .addEventListener(
+      "click",
+      () => {
+
+        currentQuestion = 0;
+
+        score = 0;
+
+        userAnswers =
+          new Array(
+            questions.length
+          ).fill(null);
+
+        location.reload();
+
+      }
+    );
 
 }
+
+// ===============================
+// START APP
+// ===============================
+
+loadQuestion();
